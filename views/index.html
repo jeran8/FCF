@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FCF-Fitness Coach Finder</title>
+  
+  <!-- Tailwind CSS via CDN for development -->
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>
+    // Extend Tailwind via CDN with custom colors/fonts
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'nvidia-green': '#76B900' },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Fallback for custom font; you can import @font-face here if you have local font files */
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-black via-gray-900 to-black text-gray-100 overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 w-full z-50 py-4 px-8 flex justify-between items-center transition-colors duration-300 border-b-2 border-nvidia-green">
+    <a href="/" aria-label="Home"
+       class="relative inline-flex items-center justify-center group font-bold text-2xl text-nvidia-green
+              h-10 w-16 rounded-md transition duration-150
+              hover:text-black hover:bg-nvidia-green hover:border hover:border-nvidia-green">
+      <!-- default text -->
+      <span class="transition-opacity duration-150 group-hover:opacity-0 select-none">FCF</span>
+      <!-- hover icon -->
+      <svg class="absolute h-6 w-6 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 4l9 6.5V20a2 2 0 0 1-2 2h-5v-6H10v6H5a2 2 0 0 1-2-2v-9.5z"/>
+      </svg>
+    </a>
+    <ul class="hidden md:flex items-center space-x-6 font-medium">
+      <li><a href="#features" class="hover:text-nvidia-green">Features</a></li>
+      <li><a href="#media" class="hover:text-nvidia-green">Media</a></li>
+      <!-- Get Started should ALWAYS be present -->
+      <li><a href="/get-started" class="border-2 border-nvidia-green text-nvidia-green px-4 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">Get Started</a></li>
+      <li><a href="/contact" class="hover:text-nvidia-green">Contact Us</a></li>
+
+      <!-- NEW: Login button (always present when logged out) -->
+      <li id="loginLi">
+        <button id="loginBtn"
+                class="border-2 border-nvidia-green text-nvidia-green px-4 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">
+          Log in
+        </button>
+      </li>
+
+      <!-- NEW: Account chip (hidden until logged in; replaces Login only, NOT Get Started) -->
+      <li id="accountLi" class="relative hidden">
+        <button id="accountChip"
+                class="flex items-center gap-2 border-2 border-nvidia-green text-nvidia-green px-3 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">
+          <span id="accountName">User</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <!-- Dropdown -->
+        <div id="accountMenu"
+             class="hidden absolute right-0 mt-2 w-44 bg-gray-900 border border-gray-700 rounded-lg shadow-lg overflow-hidden">
+          <a href="/get-started" class="block px-3 py-2 hover:bg-gray-800">Manage plan</a>
+          <button id="logoutBtn" class="w-full text-left px-3 py-2 hover:bg-gray-800">Log out</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section (unchanged layout) -->
+  <section class="relative min-h-[92vh] flex flex-col items-center justify-start text-center pt-28 md:pt-32 pb-24">
+    <div class="absolute inset-0">
+      <!-- TOP BAND: black -> NVIDIA green -> black (glow) -->
+      <div class="absolute top-0 left-0 right-0 h-40 pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-[rgba(118,185,0,0.25)] to-black"></div>
+        <div class="absolute inset-0 bg-nvidia-green/20 blur-2xl"></div>
+      </div>
+      <div class="absolute inset-0 pointer-events-none"></div>
+    </div>
+    <div class="relative z-10 px-6 w-full">
+      <div class="flex items-center justify-center mb-6">
+        <img src="/img/FCFLOGO.png" alt="FCF Logo" class="h-16 sm:h-20 md:h-24 mr-4">
+        <h1 class="text-nvidia-green text-4xl md:text-6xl font-extrabold">FITNESS COACH FINDER</h1>
+      </div>
+      <p class="max-w-2xl mx-auto text-lg md:text-xl mb-1 text-gray-300">Fitness That Fits Your Life</p>
+      <p class="max-w-2xl mx-auto text-lg md:text-xl mb-4 text-gray-300">Unlock Your Potential with Fitness Coach Finder</p>
+
+      <div class="flex flex-col items-center">
+        <img src="/img/Trailmap.jpg" alt="Trail map path"
+             class="w-[15%] max-w-xl object-contain mx-auto select-none pointer-events-none" />
+        <img src="/img/FCFPHONE.png" alt="FCF mobile app mock"
+             class="w-50 sm:w-60 md:w-70 -mt-2 object-contain mx-auto select-none pointer-events-none" />
+      </div>
+
+      <a href="/find-a-coach"
+         class="mt-12 inline-block bg-nvidia-green hover:bg-green-600 text-black px-8 py-3 rounded-lg text-lg transition-colors">
+        Find A Coach
+      </a>
+    </div>
+  </section>
+
+  <!-- What is FCF? (7 cards) -->
+  <section id="features" class="py-20 px-6 reveal">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">What is Fitness Coach Finder?</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Health Over Wealth</h3>
+          <p class="text-gray-300">FCF puts wellbeing ahead of profits. Every decision supports safer training, confidence, and sustainable results.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Distraction-Free</h3>
+          <p class="text-gray-300">No ads. No pop-ups. No spam. Just you, your goals, and a clear path with trusted coaches.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Smart Coach Matching</h3>
+          <p class="text-gray-300">Share your goals and style—FCF suggests a shortlist of coaches that truly fit your life.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Low-Cost, Clear Value</h3>
+          <p class="text-gray-300">Simple, affordable subscription—no hidden fees and cancel anytime.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Reliable &amp; Private</h3>
+          <p class="text-gray-300">Secure data handling and dependable performance—your progress and privacy stay protected.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Built for Everyday Life</h3>
+          <p class="text-gray-300">Flexible, mobile-first design for home, gym, or outdoor training.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">FCF Creates Carreers</h3>
+          <p class="text-gray-300">FCF is always hiring new coaches, if you feel you are up to the task</p><p class="text-nvidia-green text-1xl md:text-1xl"> <a href="/contact">apply here!</a></p>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE COACHES (yellow/orange -> black gradient) -->
+  <section id="profiles" class="py-20 px-6 reveal bg-gradient-to-b from-amber-400/20 via-amber-500/10 to-black">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Browse Coaches</h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- LEFT: what browsing includes + example app profile image slot -->
+        <div class="bg-gray-900/70 p-6 rounded-xl shadow-lg border border-gray-700">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Explore Verified Profiles</h3>
+          <ul class="text-gray-300 space-y-2 mb-4 list-disc pl-5">
+            <li>Browse detailed coach profiles with specialties, availability, pricing, and results.</li>
+            <li>See **who they’ve trained** and real client feedback.</li>
+            <li>Rate and review coaches after you’ve worked together.</li>
+            <li>All coaches hold (or are working toward) **Cert IV in Fitness** or equivalent—verified on sign-up.</li>
+          </ul>
+          <div class="rounded-xl overflow-hidden bg-gray-800">
+            <!-- TALLER & TOP-ALIGNED so followers/ratings + grid are visible -->
+            <img src="/img/exampleappprofile.jpg" alt="Example app profile"
+                 class="w-full h-64 md:h-72 object-cover object-top"
+                 onload="this.nextElementSibling && (this.nextElementSibling.style.display='none')"
+                 onerror="this.style.display='none'">
+            <div class="ph h-64 md:h-72 grid place-items-center text-gray-500">Example app profile preview (coming soon)</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Coach Ava card using coach1.jpg & 4/5 rating -->
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+          <div class="flex items-center gap-4">
+            <img src="/img/coach1.jpg" alt="Coach Ava headshot"
+                 class="h-14 w-14 rounded-full object-cover"
+                 onerror="this.style.display='none'">
+            <div>
+              <p class="font-semibold text-gray-100">Coach Ava Thompson</p>
+              <p class="text-gray-400 text-sm">Strength &amp; Conditioning • In-person &amp; Online</p>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-xl overflow-hidden bg-gray-900">
+            <img src="/img/coach1.jpg" alt="Coach Ava training gallery"
+                 class="w-full h-48 object-cover object-top"
+                 onerror="this.style.display='none'">
+          </div>
+
+          <div class="mt-4 flex items-center justify-between">
+            <p class="text-nvidia-green font-semibold">★★★★☆ <span class="text-gray-300 font-normal">(4/5)</span></p>
+            <div class="flex gap-2 text-xs">
+              <span class="px-2 py-1 rounded-md bg-gray-700/70">Beginner-friendly</span>
+              <span class="px-2 py-1 rounded-md bg-gray-700/70">Form-focused</span>
+              <span class="px-2 py-1 rounded-md bg-gray-700/70">Strength</span>
+            </div>
+          </div>
+
+          <p class="mt-3 text-gray-300 text-sm">
+            “Safe form first, then progressive overload. Programs tailored to busy schedules.”
+          </p>
+
+          <div class="mt-4 flex gap-3">
+            <a href="/find-a-coach" class="px-4 py-2 rounded-lg bg-nvidia-green text-black hover:bg-green-600 transition-colors">Browse Coaches</a>
+            <a href="/get-started" class="px-4 py-2 rounded-lg border-2 border-nvidia-green text-nvidia-green hover:bg-nvidia-green hover:text-black transition-colors">I’m Ready to Join</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT WITH FCF -->
+  <section id="media" class="py-20 px-6 reveal">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Connect with FCF</h2>
+
+    <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Follow on Instagram</h3>
+          <p class="text-gray-300 mb-4">Daily tips, community stories, and coach spotlights—zero spam.</p>
+          <a href="https://www.instagram.com/" class="inline-block px-4 py-2 rounded-lg bg-nvidia-green text-black hover:bg-green-600 transition-colors">Follow FCF</a>
+          <div class="mt-4 rounded-lg overflow-hidden bg-gray-900">
+            <img src="/img/instagram.jpg" alt="Instagram preview" class="w-full h-85 object-cover"
+                 onload="this.nextElementSibling && (this.nextElementSibling.style.display='none')"
+                 onerror="this.style.display='none'">
+            <div class="ph h-48 grid place-items-center text-gray-500">Instagram feed preview (coming soon)</div>
+          </div>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+          <h3 class="text-xl font-semibold mb-3 text-nvidia-green">Follow on Facebook</h3>
+          <p class="text-gray-300 mb-4">Announcements, feature updates, and Q&amp;A events with coaches.</p>
+          <a href="https://www.facebook.com/" class="inline-block px-4 py-2 rounded-lg border-2 border-nvidia-green text-nvidia-green hover:bg-nvidia-green hover:text-black transition-colors">Like FCF on Facebook</a>
+          <div class="mt-4 rounded-lg overflow-hidden bg-gray-900">
+            <img src="/img/facebook.jpg" alt="Facebook preview" class="w-full h-full object-cover"
+                 onload="this.nextElementSibling && (this.nextElementSibling.style.display='none')"
+                 onerror="this.style.display='none'">
+            <div class="ph h-48 grid place-items-center text-gray-500">Facebook posts preview (coming soon)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS + PRICING -->
+  <section id="how-it-works" class="py-20 px-6 reveal bg-gradient-to-b from-gray-900/60 to-black">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">How FCF Works</h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="space-y-6">
+          <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+            <h3 class="text-lg font-semibold text-nvidia-green">1. Tell us your goals</h3>
+            <p class="text-gray-300">Share your aims (weight loss, mobility, strength), training style, and preferences.</p>
+          </div>
+          <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+            <h3 class="text-lg font-semibold text-nvidia-green">2. Get matched</h3>
+            <p class="text-gray-300">We suggest coaches who fit your life—review profiles, ratings, and pricing.</p>
+          </div>
+          <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+            <h3 class="text-lg font-semibold text-nvidia-green">3. Start training</h3>
+            <p class="text-gray-300">Message your coach, follow your plan, and track progress—no ads, no clutter.</p>
+          </div>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-nvidia-green">
+          <h3 class="text-2xl font-extrabold text-nvidia-green">Simple Pricing</h3>
+          <p class="text-gray-300 mt-2">A straightforward subscription with real value.</p>
+          <div class="mt-6">
+            <p class="text-5xl font-extrabold text-gray-100">$30<span class="text-lg font-semibold text-gray-300">/month</span></p>
+            <ul class="mt-4 space-y-2 text-gray-300">
+              <li>• No ads or pop-ups</li>
+              <li>• Reliable, distraction-free experience</li>
+              <li>• Cancel anytime</li>
+            </ul>
+          </div>
+          <a href="/get-started" class="mt-6 inline-block px-6 py-3 rounded-lg bg-nvidia-green text-black hover:bg-green-600 transition-colors">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="py-12 px-6 bg-black text-gray-400">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+      <p>&copy; <span id="year"></span> Fitness Coach Finder - Jim and Zac - All rights reserved. • ABN 12 345 678 901</p>
+      <ul class="flex space-x-6 mt-4 md:mt-0">
+        <li><a href="/privacy" class="hover:text-nvidia-green">Privacy Policy</a></li>
+        <li><a href="/terms" class="hover:text-nvidia-green">Terms of Service</a></li>
+      </ul>
+    </div>
+    <p>This website/app is for a class assignment and not for commercial purposes</p>
+  </footer>
+
+  <!-- LOGIN MODAL (new) -->
+  <div id="loginModal"
+       class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60">
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 w-full max-w-md">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-bold text-nvidia-green">Log in</h2>
+        <button id="closeLogin" class="text-gray-400 hover:text-gray-200">✕</button>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-sm text-gray-300 mb-1">Email</label>
+          <input id="loginEmail" type="email" required
+                 class="w-full rounded-lg bg-gray-800 border border-gray-700 focus:border-nvidia-green focus:ring-nvidia-green px-3 py-2 text-gray-100">
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-sm text-gray-300 mb-1">Password</label>
+          <input id="loginPassword" type="password" required
+                 class="w-full rounded-lg bg-gray-800 border border-gray-700 focus:border-nvidia-green focus:ring-nvidia-green px-3 py-2 text-gray-100">
+        </div>
+        <button class="w-full bg-nvidia-green hover:bg-green-600 text-black font-semibold rounded-lg px-4 py-2 transition-colors">
+          Log in
+        </button>
+        <p id="loginMsg" class="text-sm text-center mt-2 text-gray-300"></p>
+        <!-- NEW: Sign up button that goes to Get Started -->
+        <div class="mt-3">
+          <a href="/get-started"
+            class="w-full inline-block text-center border-2 border-nvidia-green text-nvidia-green
+                    hover:bg-nvidia-green hover:text-black rounded-lg px-4 py-2 transition-colors">
+            Sign up
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger (unchanged) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  <script src="/js/main.js"></script>
+  <!-- Auth UI script (new) -->
+  <script src="/js/auth-ui.js"></script>
+  <script>
+    // Update footer year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

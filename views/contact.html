@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us • Fitness Coach Finder</title>
+
+  <!-- Tailwind CDN (matches your base) -->
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'nvidia-green': '#76B900' },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-black via-gray-900 to-black text-gray-100 overflow-x-hidden">
+
+  <!-- Header -->
+  <nav class="fixed top-0 left-0 w-full z-50 py-4 px-8 flex justify-between items-center transition-colors duration-300 border-b-2 border-nvidia-green">
+    <a href="/" aria-label="Home"
+       class="relative inline-flex items-center justify-center group font-bold text-2xl text-nvidia-green
+              h-10 w-16 rounded-md transition duration-150
+              hover:text-black hover:bg-nvidia-green hover:border hover:border-nvidia-green">
+      <span class="transition-opacity duration-150 group-hover:opacity-0 select-none">FCF</span>
+      <svg class="absolute h-6 w-6 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 4l9 6.5V20a2 2 0 0 1-2 2h-5v-6H10v6H5a2 2 0 0 1-2-2v-9.5z"/>
+      </svg>
+    </a>
+
+    <!-- UPDATED: align items + add Login/Account like Home -->
+    <ul class="hidden md:flex items-center space-x-6 font-medium">
+      <li>
+        <a href="/get-started"
+           class="border-2 border-nvidia-green text-nvidia-green px-4 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">
+          Get Started
+        </a>
+      </li>
+      <li><a href="/contact" class="text-nvidia-green">Contact Us</a></li>
+
+      <!-- Login (shown when logged OUT) -->
+      <li id="loginLi">
+        <button id="loginBtn"
+                class="border-2 border-nvidia-green text-nvidia-green px-4 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">
+          Log in
+        </button>
+      </li>
+
+      <!-- Account chip (shown when logged IN; replaces only the Login button) -->
+      <li id="accountLi" class="relative hidden">
+        <button id="accountChip"
+                class="flex items-center gap-2 border-2 border-nvidia-green text-nvidia-green px-3 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">
+          <span id="accountName">User</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <div id="accountMenu"
+             class="hidden absolute right-0 mt-2 w-44 bg-gray-900 border border-gray-700 rounded-lg shadow-lg overflow-hidden">
+          <a href="/get-started" class="block px-3 py-2 hover:bg-gray-800">Manage plan</a>
+          <button id="logoutBtn" class="w-full text-left px-3 py-2 hover:bg-gray-800">Log out</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main -->
+  <main class="pt-28"> <!-- offset for fixed header -->
+    <!-- Page heading -->
+    <section class="px-6">
+      <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-nvidia-green">Contact Us</h1>
+        <p class="text-grey-300 mt-4"><strong>FCF is looking for more coaches, contact us and become a certified FCF Coach!</strong></p>
+        <p class="text-gray-300 mt-2">We’d love to hear from you. Send us a message and we’ll get back within 1–2 business days.</p>
+        <p class="text-gray-400 mt-1">ABN 12 345 678 901</p>
+      </div>
+    </section>
+
+    <!-- Two-column: details + form -->
+    <section class="px-6 py-10">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+
+        <!-- Contact details / business info -->
+        <aside class="bg-gray-800/60 rounded-xl p-6 border border-gray-700">
+          <h2 class="text-xl font-semibold text-nvidia-green mb-4">Business Details</h2>
+          <ul class="space-y-3 text-gray-300">
+            <li><span class="text-gray-400">Company:</span> Fitness Coach Finder</li>
+            <li><span class="text-gray-400">ABN:</span> 12 345 678 901</li>
+            <li><span class="text-gray-400">Email:</span> <a href="mailto:support@fcf.com" class="text-nvidia-green hover:underline">support@fcf.com</a></li>
+            <li><span class="text-gray-400">Phone:</span> <a href="tel:+61480219911" class="hover:text-nvidia-green">+61 480 219 911</a></li>
+            <li><span class="text-gray-400">Location:</span> Melbourne, VIC</li>
+          </ul>
+
+          <div class="mt-6">
+            <h3 class="font-semibold text-gray-200 mb-2">Find us</h3>
+            <div class="rounded-xl overflow-hidden border border-nvidia-green/30">
+              <iframe
+                title="Map - Melbourne VIC"
+                class="w-full h-64"
+                src="https://www.google.com/maps?q=Melbourne%20VIC&output=embed"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Contact form -->
+        <section class="bg-gray-800/60 rounded-xl p-6 border border-gray-700">
+          <h2 class="text-xl font-semibold text-nvidia-green mb-4">Send a message</h2>
+          <!-- ADDED: id="contactForm" -->
+          <form id="contactForm" action="#" method="post" class="space-y-4">
+            <div>
+              <label for="name" class="block text-sm text-gray-300 mb-1">Full Name</label>
+              <input id="name" name="name" type="text" required
+                     class="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-nvidia-green" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm text-gray-300 mb-1">Email</label>
+              <input id="email" name="email" type="email" required
+                     class="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-nvidia-green" />
+            </div>
+            <div>
+              <label for="topic" class="block text-sm text-gray-300 mb-1">Topic</label>
+              <select id="topic" name="topic"
+                      class="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-nvidia-green">
+                <option>General enquiry</option>
+                <option>Partnership</option>
+                <option>Press/Media</option>
+                <option>Support</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="block text-sm text-gray-300 mb-1">Message</label>
+              <textarea id="message" name="message" rows="6" required
+                        class="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-nvidia-green"></textarea>
+            </div>
+            <div class="flex items-start gap-2">
+              <input id="agree" type="checkbox" required class="mt-1">
+              <label for="agree" class="text-sm text-gray-400">I agree to the <a href="/terms" class="text-nvidia-green hover:underline">Terms of Service</a> and <a href="/privacy" class="text-nvidia-green hover:underline">Privacy Policy</a>.</label>
+            </div>
+            <button type="submit"
+                    class="w-full md:w-auto bg-nvidia-green hover:bg-green-600 text-black font-medium px-6 py-2 rounded-lg transition-colors">
+              Send Message
+            </button>
+            <!-- ADDED: success line -->
+            <p id="contactMsg" class="text-sm mt-2 text-green-400 hidden">Message has been sent to FCF.</p>
+          </form>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 bg-black text-gray-400">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+      <p>&copy; <span id="year"></span> Fitness Coach Finder - Jim and Zac - All rights reserved. • ABN 12 345 678 901</p>
+      <ul class="flex space-x-6 mt-4 md:mt-0">
+        <li><a href="/privacy" class="hover:text-nvidia-green">Privacy Policy</a></li>
+        <li><a href="/terms" class="hover:text-nvidia-green">Terms of Service</a></li>
+      </ul>
+    </div>
+    <p>This website/app is for a class assignment and not for commercial purposes</p>
+  </footer>
+
+  <!-- LOGIN MODAL (same as Home, with Sign up link) -->
+  <div id="loginModal"
+       class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60">
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 w-full max-w-md">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-bold text-nvidia-green">Log in</h2>
+        <button id="closeLogin" class="text-gray-400 hover:text-gray-200">✕</button>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-sm text-gray-300 mb-1">Email</label>
+          <input id="loginEmail" type="email" required
+                 class="w-full rounded-lg bg-gray-800 border border-gray-700 focus:border-nvidia-green focus:ring-nvidia-green px-3 py-2 text-gray-100">
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-sm text-gray-300 mb-1">Password</label>
+          <input id="loginPassword" type="password" required
+                 class="w-full rounded-lg bg-gray-800 border border-gray-700 focus:border-nvidia-green focus:ring-nvidia-green px-3 py-2 text-gray-100">
+        </div>
+        <button class="w-full bg-nvidia-green hover:bg-green-600 text-black font-semibold rounded-lg px-4 py-2 transition-colors">
+          Log in
+        </button>
+        <p id="loginMsg" class="text-sm text-center mt-2 text-gray-300"></p>
+      </form>
+
+      <!-- Sign up button to Get Started -->
+      <div class="mt-3">
+        <a href="/get-started"
+           class="w-full inline-block text-center border-2 border-nvidia-green text-nvidia-green
+                  hover:bg-nvidia-green hover:text-black rounded-lg px-4 py-2 transition-colors">
+          Sign up
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth UI script -->
+  <script src="/js/auth-ui.js"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Success message handler for the contact form
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      const msg  = document.getElementById('contactMsg');
+      if (!form || !msg) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Use built-in validation first
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        // Show success line and reset the form
+        msg.textContent = 'Message has been sent to FCF.';
+        msg.classList.remove('hidden');
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

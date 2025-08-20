@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Custom styles
+ *
+ * Use this file to add any custom CSS that isn’t covered by Tailwind’s
+ * utility classes. When you run the Tailwind CLI, this file will be
+ * processed and merged into `output.css`.
+ */
+
+/* Example: ensure smooth scroll behavior across the site */
+html {
+  scroll-behavior: smooth;
+}

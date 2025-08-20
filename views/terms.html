@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Terms of Service • Fitness Coach Finder</title>
+
+  <!-- Tailwind CDN (matches your base) -->
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'nvidia-green': '#76B900' },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gradient-to-b from-black via-gray-900 to-black text-gray-100 overflow-x-hidden">
+
+  <!-- Header -->
+  <nav class="fixed top-0 left-0 w-full z-50 py-4 px-8 flex justify-between items-center transition-colors duration-300 border-b-2 border-nvidia-green">
+    <a href="/" aria-label="Home"
+       class="relative inline-flex items-center justify-center group font-bold text-2xl text-nvidia-green
+              h-10 w-16 rounded-md transition duration-150
+              hover:text-black hover:bg-nvidia-green hover:border hover:border-nvidia-green">
+      <span class="transition-opacity duration-150 group-hover:opacity-0 select-none">FCF</span>
+      <svg class="absolute h-6 w-6 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 4l9 6.5V20a2 2 0 0 1-2 2h-5v-6H10v6H5a2 2 0 0 1-2-2v-9.5z"/>
+      </svg>
+    </a>
+    <!-- UPDATED: align items + add Login/Account like other pages -->
+    <ul class="hidden md:flex items-center space-x-6 font-medium">
+      <li>
+        <a href="/get-started"
+           class="border-2 border-nvidia-green text-nvidia-green px-4 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">
+          Get Started
+        </a>
+      </li>
+      <li><a href="/contact" class="hover:text-nvidia-green">Contact Us</a></li>
+
+      <!-- Login (shown when logged OUT) -->
+      <li id="loginLi">
+        <button id="loginBtn"
+                class="border-2 border-nvidia-green text-nvidia-green px-4 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">
+          Log in
+        </button>
+      </li>
+
+      <!-- Account chip (shown when logged IN; replaces only the Login button) -->
+      <li id="accountLi" class="relative hidden">
+        <button id="accountChip"
+                class="flex items-center gap-2 border-2 border-nvidia-green text-nvidia-green px-3 py-1 rounded-lg hover:bg-nvidia-green hover:text-black transition-colors">
+          <span id="accountName">User</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <div id="accountMenu"
+             class="hidden absolute right-0 mt-2 w-44 bg-gray-900 border border-gray-700 rounded-lg shadow-lg overflow-hidden">
+          <a href="/get-started" class="block px-3 py-2 hover:bg-gray-800">Manage plan</a>
+          <button id="logoutBtn" class="w-full text-left px-3 py-2 hover:bg-gray-800">Log out</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="pt-28">
+    <section class="px-6">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-nvidia-green">Terms of Service</h1>
+        <p class="text-gray-300 mt-4">These Terms govern your use of Fitness Coach Finder (“FCF”) website and, where referenced, the mobile app.</p>
+
+        <div class="prose prose-invert mt-8">
+          <h2>1. Acceptance</h2>
+          <p>By accessing FCF, you agree to these Terms and our Privacy Policy.</p>
+
+          <h2>2. Use of Service</h2>
+          <p>Use FCF lawfully and respectfully. Do not attempt to disrupt our services or misuse content.</p>
+
+          <h2>3. Bookings & Payments</h2>
+          <p>Where enabled, bookings and payments may be processed by third parties (e.g., PayPal). Additional terms from those providers apply.</p>
+
+          <h2>4. Cancellations & Refunds</h2>
+          <p>Example policy: 24-hour cancellation for a full refund. (You can adjust this text later to match your policy.)</p>
+
+          <h2>5. Content & IP</h2>
+          <p>All branding, text, and visuals on this site are protected. You may not reproduce without permission.</p>
+
+          <h2>6. Liability</h2>
+          <p>To the extent permitted by law, FCF is not liable for indirect or consequential loss. Consumer guarantees under Australian law may still apply.</p>
+
+          <h2>7. Changes</h2>
+          <p>We may update these Terms. Continued use after changes means you accept the updated Terms.</p>
+
+          <h2>8. Contact</h2>
+          <p>Email: <a href="mailto:support@fcf.example">support@fcf.com</a> • Location: Melbourne, VIC • ABN 12 345 678 901</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 bg-black text-gray-400">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+      <p>&copy; <span id="year"></span> Fitness Coach Finder - Jim and Zac - All rights reserved. • ABN 12 345 678 901</p>
+      <ul class="flex space-x-6 mt-4 md:mt-0">
+        <li><a href="/privacy" class="hover:text-nvidia-green">Privacy Policy</a></li>
+        <li><a href="/terms" class="text-nvidia-green">Terms of Service</a></li>
+      </ul>
+    </div>
+    <p>This website/app is for a class assignment and not for commercial purposes</p>
+  </footer>
+
+  <!-- LOGIN MODAL (same as other pages, with Sign up link) -->
+  <div id="loginModal"
+       class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60">
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 w-full max-w-md">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-bold text-nvidia-green">Log in</h2>
+        <button id="closeLogin" class="text-gray-400 hover:text-gray-200">✕</button>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-sm text-gray-300 mb-1">Email</label>
+          <input id="loginEmail" type="email" required
+                 class="w-full rounded-lg bg-gray-800 border border-gray-700 focus:border-nvidia-green focus:ring-nvidia-green px-3 py-2 text-gray-100">
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-sm text-gray-300 mb-1">Password</label>
+          <input id="loginPassword" type="password" required
+                 class="w-full rounded-lg bg-gray-800 border border-gray-700 focus:border-nvidia-green focus:ring-nvidia-green px-3 py-2 text-gray-100">
+        </div>
+        <button class="w-full bg-nvidia-green hover:bg-green-600 text-black font-semibold rounded-lg px-4 py-2 transition-colors">
+          Log in
+        </button>
+        <p id="loginMsg" class="text-sm text-center mt-2 text-gray-300"></p>
+      </form>
+
+      <!-- Sign up button to Get Started -->
+      <div class="mt-3">
+        <a href="/get-started"
+           class="w-full inline-block text-center border-2 border-nvidia-green text-nvidia-green
+                  hover:bg-nvidia-green hover:text-black rounded-lg px-4 py-2 transition-colors">
+          Sign up
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth UI script -->
+  <script src="/js/auth-ui.js"></script>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
